@@ -176,13 +176,24 @@ button { font: inherit; color: inherit; }
 /* ---------- Testimonios ---------- */
 .testimonios { background: var(--salvia-light); }
 .testimonios .kicker { color: var(--verde); }
-.quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.quote { display: flex; flex-direction: column; gap: 16px; padding: 32px 36px; background: var(--marfil); border-radius: var(--r-card); }
+.quotes { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.quotes::-webkit-scrollbar { display: none; }
+.quote { flex: 0 0 calc((100% - 24px) / 2); scroll-snap-align: start; display: flex; flex-direction: column; gap: 16px; padding: 32px 36px; background: var(--marfil); border-radius: var(--r-card); }
 .quote__mark { font-family: var(--font-script); font-size: 4rem; line-height: .6; height: 28px; color: var(--dorado-texto); }
 .quote__text { font-size: 1.0625rem; }
 .quote__who { margin-top: auto; display: grid; gap: 2px; }
 .quote__name { font-family: var(--font-title); font-weight: 600; font-size: 1.0625rem; }
 .quote__tag { justify-self: start; margin-top: 12px; padding: 4px 10px; border: 1px solid var(--terracota); border-radius: var(--r-pill); color: var(--terracota-texto); font-size: .75rem; line-height: 1.4; }
+
+.carousel__controls { display: none; align-items: center; justify-content: center; gap: 16px; margin-top: 28px; }
+.js .carousel__controls { display: flex; }
+.carousel__btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--verde); background: transparent; font-size: 1.125rem; line-height: 1; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.carousel__btn:hover:not(:disabled) { background: var(--verde); color: var(--crema); }
+.carousel__btn:disabled { opacity: .35; cursor: default; }
+.carousel__dots { display: flex; align-items: center; }
+.carousel__dot { width: 28px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.carousel__dot::before { content: ""; width: 10px; height: 10px; border-radius: var(--r-pill); border: 1.5px solid var(--verde); transition: width .2s ease, background-color .2s ease; }
+.carousel__dot[aria-current="true"]::before { width: 22px; background: var(--verde); }
 
 /* ---------- FAQ ---------- */
 .faq__grid { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: clamp(40px, 6vw, 80px); align-items: start; }
@@ -234,13 +245,23 @@ button { font: inherit; color: inherit; }
 .fab:hover { background: #BB964F; transform: translateY(-2px); }
 .fab svg { width: 22px; height: 22px; flex: none; }
 
+/* ---------- Aviso ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 104px; z-index: 60; transform: translate(-50%, 8px);
+  width: max-content; max-width: calc(100vw - 32px); padding: 14px 22px; border-radius: var(--r-input);
+  background: var(--verde-oscuro); color: var(--crema); border: 1px solid var(--salvia);
+  font-size: .9375rem; text-align: center; box-shadow: var(--shadow-soft);
+  visibility: hidden; opacity: 0; transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+.toast.is-visible { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+
 /* ---------- Aparición suave ---------- */
 .js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
 .js [data-reveal].is-visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .btn, .fab { transition: none; }
+  .btn, .fab, .toast, .carousel__btn, .carousel__dot::before { transition: none; }
 }
 
 /* =========================================================
@@ -249,7 +270,6 @@ button { font: inherit; color: inherit; }
 @media (max-width: 1024px) {
   .cards { grid-template-columns: 1fr; }
   .card { padding: 28px 24px; }
-  .quotes { grid-template-columns: 1fr; }
   .proceso__grid, .sobre__grid, .faq__grid { grid-template-columns: 1fr; }
   .faq__head { position: static; }
   .sobre__media { max-width: 440px; width: 100%; }
@@ -284,7 +304,7 @@ button { font: inherit; color: inherit; }
   .step::before { width: 38px; height: 38px; font-size: 1.0625rem; }
   .faq summary { padding: 18px 20px; font-size: 1rem; }
   .faq__answer { padding: 0 20px 20px; font-size: .9375rem; }
-  .quote { padding: 24px; }
+  .quote { flex-basis: 100%; padding: 24px; }
   .info { padding: 22px; }
   .section__head { margin-bottom: 32px; }
 
