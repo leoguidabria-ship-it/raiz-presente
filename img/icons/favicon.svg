@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#2A3729"/>
-  <path d="M18 52V28a14 14 0 0 1 28 0v24" fill="none" stroke="#C6A15B" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="32" cy="40" r="6" fill="#F5EEE2"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="Raíz Presente"><title>Raíz Presente</title><rect width="180" height="180" rx="36" fill="#2A3729"/><g transform="translate(29.52,12.24) scale(1.08)"><g transform="translate(-44,-30)"><circle cx="100" cy="44" r="14" fill="#C6A15B"/><path fill="#C2CAB4" d="M97 108C70 108 47 91 46 59C75 60 97 79 97 108Z"/><path fill="#C2CAB4" d="M103 108C130 108 153 91 154 59C125 60 103 79 103 108Z"/><g fill="none" stroke="#F5EEE2" stroke-width="13" stroke-linecap="round"><path d="M100 90V170"/><path d="M100 126C100 149 78 145 62 165"/><path d="M100 126C100 149 122 145 138 165"/></g></g></g></svg>

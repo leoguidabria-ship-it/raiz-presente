@@ -94,8 +94,7 @@ button { font: inherit; color: inherit; }
 
 /* ---------- Logo ---------- */
 .logo { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; color: var(--verde); }
-.logo__raiz { font-family: var(--font-title); font-weight: 600; font-size: .875rem; letter-spacing: .18em; }
-.logo__presente { font-family: var(--font-script); font-size: 2.125rem; line-height: 1; transform: translateY(2px); }
+.logo__img { height: 40px; width: auto; }
 
 /* ---------- Navegación ---------- */
 .nav { position: sticky; top: 0; z-index: 50; background: rgba(245, 238, 226, .94); backdrop-filter: blur(8px); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
@@ -227,8 +226,7 @@ button { font: inherit; color: inherit; }
 /* ---------- Footer ---------- */
 .footer { background: var(--verde-oscuro); color: var(--salvia-light); border-top: 1px solid var(--verde); padding-block: 32px 112px; font-size: .875rem; }
 .footer__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-.footer .logo { color: var(--crema); }
-.footer .logo__presente { font-size: 1.875rem; }
+.footer .logo__img { height: 34px; }
 .footer__ig { display: inline-flex; align-items: center; gap: 8px; }
 
 /* ---------- WhatsApp flotante ---------- */
@@ -303,6 +301,7 @@ button { font: inherit; color: inherit; }
   .quote { flex-basis: 100%; padding: 24px; }
   .info { padding: 22px; }
   .section__head { margin-bottom: 32px; }
+  .logo__img { height: 36px; }
 
   /* Barra fija inferior */
   .fab {
@@ -321,7 +320,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* Footer compacto: los datos a la izquierda dejan libre el lugar del botón flotante */
-@media (min-width: 960px) {
+@media (min-width: 1040px) {
   .footer { padding-bottom: 32px; }
   .footer__inner { justify-content: flex-start; gap: 36px; min-height: 56px; }
 }
